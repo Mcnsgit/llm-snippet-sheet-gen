@@ -1,0 +1,15 @@
+.venv/
+_pycache_/
+.DS_Store
+node_modules/
+.env/
+.cursorignore
+./backend/downloaded_docs/**
+./backend/downloaded_docs/
+./backend/downloaded_docs/*
+
+
+./backend/db.sqlite3
+
+./package-lock.json
+./backend/database/app.db

@@ -1,0 +1,116 @@
+/* Overall container for the preview area */
+.preview-container {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 1rem;
+  font-family: 'Inter', sans-serif;
+}
+
+/* Header for the main title */
+.preview-header {
+  padding: 16px;
+  text-align: left;
+}
+
+.preview-main-title {
+  color: var(--text-color);
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 40px;
+}
+
+/* Container for each individual snippet */
+.snippet-section {
+  background-color: var(--secondary-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Snippet Title */
+.snippet-title-container {
+  padding: 16px 16px 8px;
+}
+
+.snippet-title {
+  color: var(--text-color);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 23px;
+}
+
+/* Snippet Description */
+.snippet-description-container {
+  padding: 4px 16px 12px;
+}
+
+.snippet-description {
+  color: var(--text-secondary);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+}
+
+/* Code Block */
+.snippet-code-container {
+  padding: 12px 16px;
+}
+
+.snippet-code-block {
+  background-color: var(--code-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  min-height: 144px;
+  padding: 1rem;
+  overflow-x: auto;
+}
+
+.snippet-code-block pre {
+  margin: 0;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+.snippet-code-block code {
+  color: var(--code-text);
+  font-family: 'Fira Code', monospace;
+  font-size: 14px;
+}
+
+/* Copy Button */
+.copy-button-container {
+  display: flex;
+  justify-content: flex-end;
+  padding: 12px 16px;
+  border-top: 1px solid var(--border-color);
+  background-color: var(--background-color);
+}
+
+.copy-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: var(--primary-bg);
+  color: var(--text-color);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.copy-button:hover {
+  background-color: var(--secondary-bg);
+}
+
+.copy-button .copy-button-text {
+  line-height: 1;
+}

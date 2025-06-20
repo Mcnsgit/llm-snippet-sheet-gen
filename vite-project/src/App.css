@@ -1,0 +1,92 @@
+:root {
+  /* Dark theme (default) */
+  --background-color: #0D2D17;
+  --secondary-bg: #165366;
+  --card-bg: #259CA3;
+  --text-color: #f0f6fc;
+  --text-secondary: #8b949e;
+  --accent-blue: #58a6ff;
+  --accent-green: #56d364;
+  --success-green: #008000;
+  --accent-red: #ff0000;
+  --warning-orange: #ffa500;
+  color-scheme: dark;
+}
+
+:root.light {
+  /* Light theme overrides */
+  --background-color: #ffffff;
+  --secondary-bg: #e9f9ef;
+  --card-bg: #e4f6dc;
+  --text-color: #242f2b;
+  --text-secondary: #65766c;
+  --accent-blue: #0969da;
+  --accent-green: #008000;
+  color-scheme: light;
+}
+
+body {
+  background-color: var(--background-color);
+  color: var(--text-color);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  margin: 0;
+  padding: 0;
+}
+
+#root {
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 2rem;
+  text-align: center;
+}
+
+/* hree main sections: #### 1. Input Panel (Left Side - 30% width) - **Search/Filter Section:** - Language dropdown/autocomplete - Library/Framework input field - Use case/feature input field - Tags input for additional filtering - **Quick Filters:** Popular languages as clickable chips - **Generate Button:** Prominent CTA button #### 2. Results Panel (Center - 45% width) - **Generated Cheat Sheet Display:** - Title and description - Organized sections with code snippets - Syntax highlighted code blocks - Copy-to-clipboard functionality - Implementation notes and explanations - **Export Options:** PDF,
+Markdown,
+HTML export buttons #### 3. Preview/Details Panel (Right Side - 25% width) - **Snippet Details:** Expanded view of selected snippet - **Related Snippets:** Suggestions based on current selection - **Recent Generations:** History of user's recent cheat sheets
+ - **Favorites:** Saved/bookmarked snippets */
+ .main-content {
+  float: left;
+  width: 30%;
+ }
+ .main-content:after {
+  content: "";
+  display: table;
+  clear: both;
+ }
+
+  /* - **Desktop (>1024px):** Three-column layout as described - **Tablet (768px-1024px):** Two-column layout (input + results) - **Mobile (<768px):** Single-column stack with collapsible sections */
+  @media screen and (min-width: 1024px) {
+    .main-content {
+      width: 30%;
+    }
+    .search-filter-section {
+      width: 45%;
+    }
+    .results-panel {  
+      width: 25%;
+    }
+  }
+
+  @media screen and (max-width: 1024px) {
+
+  }
+  
+
+@keyframes logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a:nth-of-type(2) .logo {
+    animation: logo-spin infinite 20s linear;
+  }
+}
+
+

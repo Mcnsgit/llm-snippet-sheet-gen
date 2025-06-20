@@ -1,0 +1,12 @@
+.venv/
+_pycache_/
+.DS_Store
+node_modules/
+.env/
+.cursorignore
+downloaded_docs/
+db.sqlite3
+db.sqlite3-journal
+db.sqlite3-shm
+db.sqlite3-wal
+database/app.db
