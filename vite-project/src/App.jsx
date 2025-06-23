@@ -1,11 +1,15 @@
 import React, { useState, useEffect } from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
 import Header from './components/Header';
 import MainPage from './pages/MainPage';
 import ExamplesPage from './pages/ExamplesPage';
 import DocumentationPage from './pages/DocumentationPage';
 import FeedbackPage from './pages/FeedbackPage';
+import SnippetsPage from './pages/SnippetsPage';
 import './App.css';
+import Layout from './components/layout';
+
+
 
 function App() {
   const [theme, setTheme] = useState(() => {
@@ -33,26 +37,14 @@ function App() {
 
   return (
     <Router>
-      <div className={`app-container ${theme}`}>
-        <Header theme={theme} toggleTheme={toggleTheme} />
+      <div className={`app-container ${theme}`}>  
         <Routes>
-          <Route path="/" element={<MainPage />} />
-          <Route path="/examples" element={<ExamplesPage />} />
-          <Route path="/documentation" element={<DocumentationPage />} />
-          <Route path="/feedback" element={<FeedbackPage />} />
+          <Route path="/" element={<Layout><MainPage /></Layout>} />
+          <Route path="/snippets" element={<Layout><SnippetsPage /></Layout>} />
+          <Route path="/documentation" element={<Layout><DocumentationPage /></Layout>} />
+          <Route path="/examples" element={<Layout><ExamplesPage /></Layout>} />
+          <Route path="/feedback" element={<Layout><FeedbackPage /></Layout>} />
         </Routes>
-        <footer className="footer-container">
-          <div className="footer-content">
-            <div className="footer-content-inner">
-              <p className="footer-text">
-                Built with React, Flask, and ❤️ for developers
-              </p>
-              <p className="footer-text">
-                Generate code snippet cheat sheets for any language, library, or use case
-              </p>
-            </div>
-          </div>
-        </footer>
       </div>
     </Router>
   );

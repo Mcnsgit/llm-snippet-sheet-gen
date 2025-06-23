@@ -1,5 +1,5 @@
 .venv/
-_pycache_/
+_pycache_/**
 .DS_Store
 node_modules/
 .env/
@@ -10,3 +10,6 @@ db.sqlite3-journal
 db.sqlite3-shm
 db.sqlite3-wal
 database/app.db
+.env
+docu/
+.backend/_pycache_

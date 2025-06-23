@@ -1,25 +1,25 @@
 import React, { useState } from 'react';
 import './styles/DocumentationPage.css';
-import { FileCode, TextB, Cpu, PaperPlaneTilt, CheckCircle, Question } from '@phosphor-icons/react';
+import { FileCodeIcon, TextBIcon, CpuIcon, PaperPlaneTiltIcon, CheckCircleIcon, QuestionIcon } from '@phosphor-icons/react';
 
 const documentationSections = [
     {
-      icon: <FileCode size={32} />,
+      icon: <FileCodeIcon size={32} />,
       title: 'Select a Language',
       content: 'Enter the programming language you need a snippet for (e.g., Python, JavaScript, Java).',
     },
     {
-      icon: <TextB size={32} />,
+      icon: <TextBIcon size={32} />,
       title: 'Describe the Task',
       content: 'Specify the task you want the code snippet to perform (e.g., ‘read a file’, ‘sort a list’, ‘make an HTTP request’).',
     },
     {
-      icon: <Cpu size={32} />,
+      icon: <CpuIcon size={32} />,
       title: 'Input Parameters',
       content: 'Provide any additional parameters or context that might be relevant to the task (e.g., file path, sorting order, API endpoint).',
     },
     {
-        icon: <PaperPlaneTilt size={32} />,
+        icon: <PaperPlaneTiltIcon size={32} />,
         title: 'Generate Snippet',
         content: 'Click the ‘Generate’ button to create the code snippet.',
     },
@@ -77,7 +77,7 @@ const DocumentationPage = () => {
             <div key={index} className="faq-item">
               <div className="faq-question" onClick={() => toggleFaq(index)}>
                 <span>{item.question}</span>
-                <Question size={24} />
+                <QuestionIcon size={24} />
               </div>
               {openFaq === index && (
                 <div className="faq-answer">
@@ -88,9 +88,7 @@ const DocumentationPage = () => {
           ))}
         </div>
       </div>
-       <footer className="doc-footer">
-         <p>© 2024 Code Snippets. All rights reserved.</p>
-      </footer>
+       
     </div>
   );
 };

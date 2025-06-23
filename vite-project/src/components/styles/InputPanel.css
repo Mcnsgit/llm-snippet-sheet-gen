@@ -1,145 +1,91 @@
-.input-panel {
+.input-panel-container {
   display: flex;
   flex-direction: column;
-  background-color: var(--secondary-bg);
-  border-radius: 8px;
-  border: 1px solid var(--card-bg);
-  padding: 16px;
-  height: 100%;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  background-color: var(--card-bg-color);
+  border: 1px solid var(--border-color);
+  border-radius: 0.5rem;
 }
 
-.tab-container {
+.input-tabs {
   display: flex;
-  margin-bottom: 16px;
-  background-color: var(--background-color);
-  border-radius: 6px;
-  padding: 4px;
+  border-bottom: 1px solid var(--border-color);
 }
 
 .tab-button {
-  flex: 1;
-  padding: 8px 12px;
+  padding: 0.75rem 1.5rem;
   border: none;
   background-color: transparent;
-  color: var(--text-secondary);
-  font-size: 14px;
-  font-weight: 600;
+  color: var(--text-secondary-color);
   cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  border-radius: 4px;
-  transition: background-color 0.2s, color 0.2s;
-}
-
-.tab-button:hover {
-  color: var(--text-color);
+  font-size: 1rem;
+  position: relative;
 }
 
 .tab-button.active {
-  background-color: var(--card-bg);
-  color: var(--text-color);
+  color: var(--text-primary-color);
+}
+
+.tab-button.active::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background-color: var(--accent-color);
 }
 
 .input-form {
   display: flex;
   flex-direction: column;
-  gap: 16px;
-}
-
-.form-title {
-  font-size: 22px;
-  font-weight: 700;
-  color: var(--text-color);
-  margin: 0 0 8px 0;
-  text-align: left;
+  gap: 1rem;
 }
 
 .input-group {
   display: flex;
   flex-direction: column;
-  text-align: left;
+  gap: 0.5rem;
 }
 
-.input-label {
-  font-size: 16px;
-  font-weight: 500;
-  color: var(--text-color);
-  margin-bottom: 8px;
+.input-group label {
+  font-weight: 600;
 }
 
 .input-field {
-  background-color: var(--background-color);
-  border: 1px solid var(--card-bg);
-  border-radius: 8px;
-  padding: 12px 15px;
-  font-size: 16px;
-  color: var(--text-color);
-  width: 100%;
-  box-sizing: border-box;
-  resize: vertical;
+  padding: 0.75rem;
+  border: 1px solid var(--border-color);
+  border-radius: 0.25rem;
+  background-color: var(--bg-color);
+  color: var(--text-primary-color);
+  font-size: 1rem;
 }
 
-.input-field::placeholder {
-  color: var(--text-secondary);
-  opacity: 0.7;
-}
-
-.submit-button {
-  background-color: var(--accent-blue);
-  color: white;
+.action-button {
+  padding: 0.75rem 1.5rem;
   border: none;
-  border-radius: 8px;
-  padding: 12px;
-  font-size: 16px;
-  font-weight: 700;
+  border-radius: 0.25rem;
+  background-color: var(--accent-color);
+  color: white;
   cursor: pointer;
-  transition: background-color 0.2s;
-  margin-top: 8px;
+  font-size: 1rem;
+  text-align: center;
 }
 
-.submit-button:hover {
+.action-button:hover {
   opacity: 0.9;
 }
 
-.submit-button:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
+.tips-section {
+  padding: 1rem;
+  background-color: rgba(88, 166, 255, 0.1);
+  border: 1px solid rgba(88, 166, 255, 0.2);
+  border-radius: 0.5rem;
+  color: var(--text-secondary-color);
 }
 
-.tips-panel {
-  margin-top: auto; /* Pushes tips to the bottom */
-  padding-top: 24px;
-  text-align: left;
-}
-
-.tips-header {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--text-secondary);
-  margin-bottom: 8px;
-}
-
-.tips-icon {
-  font-size: 18px;
-}
-
-.tips-title {
-  font-size: 16px;
-  font-weight: 600;
-  margin: 0;
-}
-
-.tips-list {
-  list-style: none;
-  padding-left: 0;
-  margin: 0;
-  font-size: 14px;
-  color: var(--text-secondary);
-}
-
-.tips-list li {
-  margin-bottom: 4px;
+.tips-section h4 {
+  margin-bottom: 0.5rem;
+  color: var(--text-primary-color);
 }

@@ -1,11 +1,11 @@
-.main-page {
+/* .main-page {
     align-items: flex-start;
     background-color: #ffffff;
     display: flex;
     flex-direction: column;
     position: relative;
     width: 1280px;
-}
+} */
 
 .main-page .depth-frame {
     align-items: flex-start;
@@ -184,14 +184,14 @@
     width: 100%;
 }
 
-.main-page .search-and-input {
-    align-items: flex-start;
+/* .main-page .search-and-input { */
+    /* align-items: flex-start;
     display: flex;
     flex-direction: column;
     height: 1028px;
     position: relative;
     width: 320px;
-}
+} */
 
 .main-page .depth-frame-6 {
     align-items: flex-start;
@@ -495,12 +495,12 @@
     width: 100%;
 }
 
-.-third-section {
+/* .-third-section {
     display: grid;
     grid-template-columns: 30% 1fr;
     gap: 1.5rem;
     width: 100%;
-}
+} */
 
 .input-panel {
     background-color: var(--secondary-bg-color);
@@ -548,3 +548,4 @@
     font-size: 1rem;
     max-width: 300px;
 }
+

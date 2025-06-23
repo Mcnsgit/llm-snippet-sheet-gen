@@ -1,40 +1,32 @@
-from flask import Blueprint, jsonify, request
-from backend.models.user import User
-from backend.database import db
+from fastapi import APIRouter, Depends, HTTPException
+from sqlalchemy.orm import Session
+from typing import List
 
-user_bp = Blueprint('user', __name__)
+from .. import database
+from ..models import user as user_model
+from ..schemas import user as user_schema
 
-@user_bp.route('/users', methods=['GET'])
-def get_users():
-    users = User.query.all()
-    return jsonify([user.to_dict() for user in users])
+router = APIRouter(
+    prefix="/api/users",
+    tags=["users"]
+)
 
-@user_bp.route('/users', methods=['POST'])
-def create_user():
-    
-    data = request.json
-    user = User(username=data['username'], email=data['email'])
-    db.session.add(user)
-    db.session.commit()
-    return jsonify(user.to_dict()), 201
+@router.post("/", response_model=user_schema.User)
+def create_user(user: user_schema.UserCreate, db: Session = Depends(database.get_db)):
+    db_user = user_model.User(username=user.username, email=user.email)
+    db.add(db_user)
+    db.commit()
+    db.refresh(db_user)
+    return db_user
 
-@user_bp.route('/users/<int:user_id>', methods=['GET'])
-def get_user(user_id):
-    user = User.query.get_or_404(user_id)
-    return jsonify(user.to_dict())
+@router.get("/", response_model=List[user_schema.User])
+def read_users(skip: int = 0, limit: int = 100, db: Session = Depends(database.get_db)):
+    users = db.query(user_model.User).offset(skip).limit(limit).all()
+    return users
 
-@user_bp.route('/users/<int:user_id>', methods=['PUT'])
-def update_user(user_id):
-    user = User.query.get_or_404(user_id)
-    data = request.json
-    user.username = data.get('username', user.username)
-    user.email = data.get('email', user.email)
-    db.session.commit()
-    return jsonify(user.to_dict())
-
-@user_bp.route('/users/<int:user_id>', methods=['DELETE'])
-def delete_user(user_id):
-    user = User.query.get_or_404(user_id)
-    db.session.delete(user)
-    db.session.commit()
-    return '', 204
+@router.get("/{user_id}", response_model=user_schema.User)
+def read_user(user_id: int, db: Session = Depends(database.get_db)):
+    db_user = db.query(user_model.User).filter(user_model.User.id == user_id).first()
+    if db_user is None:
+        raise HTTPException(status_code=404, detail="User not found")
+    return db_user

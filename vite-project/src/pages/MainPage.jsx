@@ -1,7 +1,8 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import InputPanel from '../components/InputPanel';
 import Preview from '../components/Preview';
 import { MagnifyingGlassIcon } from '@phosphor-icons/react';
+import SplitPane from '../components/SplitPane';
 import './styles/MainPage.css';
 
 function MainPage() {
@@ -16,14 +17,20 @@ function MainPage() {
     setError(null);
     setGeneratedSnippet(null);
     
+    // Build the query string, filtering out any null or undefined values
+    const queryParams = new URLSearchParams();
+    Object.entries(searchData).forEach(([key, value]) => {
+      if (value) {
+        if (Array.isArray(value)) {
+          value.forEach(item => queryParams.append(key, item));
+        } else {
+          queryParams.set(key, value);
+        }
+      }
+    });
+
     try {
-      const response = await fetch('http://localhost:5002/api/snippets/search', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(searchData),
-      });
+      const response = await fetch(`http://localhost:5002/api/search?${queryParams.toString()}`);
 
       if (!response.ok) {
         throw new Error(`HTTP error! status: ${response.status}`);
@@ -31,7 +38,9 @@ function MainPage() {
 
       const data = await response.json();
       setSnippets(data);
-      setCheatsheet({ title: `Results for "${searchData.query}"` });
+      const searchTerms = Object.values(searchData).filter(v => v).join(', ');
+      setCheatsheet({ title: `Results for: ${searchTerms}` });
+
     } catch (error) {
       console.error('Failed to search snippets:', error);
       setError('Failed to search for snippets. Please try again.');
@@ -70,15 +79,11 @@ function MainPage() {
   const getDisplayContent = () => {
     if (loading) {
       return (
-        <div className="input-panel-loading">
-          <div className="input-panel-loading-inner">
-            <div className="input-panel-loading-icon"></div>
-            <h3 className="input-panel-loading-title">
-              {generatedSnippet ? 'Generating Snippet...' : 'Searching Snippets...'}
-            </h3>
-            <p className="input-panel-loading-description">
-              Please wait a moment.
-            </p>
+        <div className="results-panel-state">
+          <div className="state-inner">
+            <div className="loading-icon"></div>
+            <h3>{generatedSnippet ? 'Generating Snippet...' : 'Searching Snippets...'}</h3>
+            <p>Please wait a moment.</p>
           </div>
         </div>
       );
@@ -86,48 +91,44 @@ function MainPage() {
 
     if (error) {
       return (
-        <div className="input-panel-error">
-          <p className="input-panel-error-message">{error}</p>
+        <div className="results-panel-state">
+          <div className="state-inner">
+            <p className="error-message">{error}</p>
+          </div>
         </div>
       );
     }
 
-    // Display single generated snippet
     if (generatedSnippet) {
       return <Preview title="Generated Snippet" snippets={[generatedSnippet]} />;
     }
 
-    // Display list of snippets from search
     if (cheatsheet && snippets.length > 0) {
       return <Preview title={cheatsheet.title} snippets={snippets} />;
     }
 
-    // Default empty/initial state
     return (
-      <div className="main-page-panel">
-        <div className="main-page-panel-inner">
-          <MagnifyingGlassIcon className="main-page-panel-icon" />
-          <h3 className="main-page-panel-title">No results</h3>
-          <p className="main-page-panel-description">Enter a query to search or generate a snippet.</p>
+      <div className="results-panel-state">
+        <div className="state-inner">
+          <MagnifyingGlassIcon className="state-icon" />
+          <h3>No results</h3>
+          <p>Enter a query to search or generate a snippet.</p>
         </div>
       </div>
     );
   };
 
   return (
-    <main className="main-content">
-      <div className="-third-section">
-        {/* Input Panel */}
-        <div className="input-panel">
+    <div className="main-page-container">
+      <SplitPane leftWidth={40} rightWidth={60}>
+        <div className="input-panel-wrapper">
           <InputPanel onSearch={handleSearch} onGenerate={handleGenerate} loading={loading} />
         </div>
-
-        {/* Results Panel */}
-        <div className="results-panel">
+        <div className="results-panel-wrapper">
           {getDisplayContent()}
         </div>
-      </div>
-    </main>
+      </SplitPane>
+    </div>
   );
 }
 

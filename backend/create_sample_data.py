@@ -9,12 +9,12 @@ import ast
 import json
 import tempfile
 import subprocess
+from sqlalchemy.orm import Session
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(__file__)))
 
-from backend.main import app
-from backend.models.snippet import CodeSnippet
-from backend.database import db
+from backend.database import SessionLocal
+from backend.models.snippet import Snippet # Renamed from CodeSnippet
 
 def validate_snippet(snippet):
     """
@@ -383,58 +383,48 @@ print(my_dog.speak("Woof"))''',
         }
     ]
 
-    print("Starting snippet processing...")
-    valid_snippets_count = 0
+    print("--- Starting Snippet Creation ---")
     
-    for snippet_data in sample_snippets:
-        title = snippet_data.get('title', 'Untitled')
-        is_valid, message = validate_snippet(snippet_data)
-
-        if not is_valid:
-            print(f"❌ Snippet '{title}' is INVALID: {message}")
-            continue
-
-        print(f"✅ Snippet '{title}' is VALID.")
+    db: Session = SessionLocal()
+    
+    try:
+        existing_titles = {s.title for s in db.query(Snippet.title).all()}
         
-        if dry_run:
-            continue
+        new_snippets = []
+        for snippet_data in sample_snippets:
+            if snippet_data['title'] in existing_titles:
+                print(f"-> Skipping '{snippet_data['title']}' (already exists).")
+                continue
 
-        existing_snippet = CodeSnippet.query.filter_by(title=title).first()
-        if existing_snippet:
-            print(f"   -> Skipping '{title}' (already exists).")
-            continue
+            is_valid, msg = validate_snippet(snippet_data)
+            if not is_valid:
+                print(f"-> Skipping '{snippet_data['title']}' due to validation error: {msg}")
+                continue
 
-        snippet = CodeSnippet(
-            title=title,
-            description=snippet_data.get('description'),
-            code=snippet_data.get('code'),
-            language=snippet_data.get('language'),
-            library=snippet_data.get('library'),
-            use_case=snippet_data.get('use_case'),
-            tags=snippet_data.get('tags'),
-            implementation_notes=snippet_data.get('implementation_notes')
-        )
-        db.session.add(snippet)
-        valid_snippets_count += 1
-        print(f"   -> Queued '{title}' for addition.")
+            print(f"-> Validated '{snippet_data['title']}'.")
+            if not dry_run:
+                new_snippets.append(Snippet(**snippet_data))
 
-    if dry_run:
-        print("\n[Dry Run Mode] No changes were committed to the database.")
-    else:
-        if valid_snippets_count > 0:
-            print(f"\nCommitting {valid_snippets_count} new valid snippets to the database...")
-            db.session.commit()
-            print("✅ Successfully committed changes.")
+        if not dry_run:
+            if new_snippets:
+                print(f"\nAdding {len(new_snippets)} new snippets to the database...")
+                db.add_all(new_snippets)
+                db.commit()
+                print("✅ Snippets successfully added.")
+            else:
+                print("\nDatabase is already up to date. No new snippets added.")
         else:
-            print("\nNo new valid snippets to add to the database.")
+            print(f"\n-- Dry run --\nWould have added {len(new_snippets)} new snippets.")
+            
+    finally:
+        db.close()
 
 def main():
     parser = argparse.ArgumentParser(description="Populate the database with sample code snippets.")
     parser.add_argument('--dry-run', action='store_true', help="Validate snippets without saving to the database.")
     args = parser.parse_args()
 
-    with app.app_context():
-        create_sample_snippets(dry_run=args.dry_run)
+    create_sample_snippets(dry_run=args.dry_run)
 
 if __name__ == '__main__':
     # Keep original snippet data inside the __main__ block or accessible to create_sample_snippets

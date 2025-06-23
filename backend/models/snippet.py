@@ -1,52 +1,30 @@
-from backend.database import db
-from datetime import datetime
+from sqlalchemy import Column, Integer, String, Text, DateTime
+from sqlalchemy.sql import func
+from ..database import Base
 
-class CodeSnippet(db.Model):
-    id = db.Column(db.Integer, primary_key=True)
-    title = db.Column(db.String(100), nullable=False)
-    description = db.Column(db.Text, nullable=True)
-    code = db.Column(db.Text, nullable=False)
-    language = db.Column(db.String(50), nullable=False)
-    library = db.Column(db.String(50), nullable=True)
-    use_case = db.Column(db.String(100), nullable=True)
-    tags = db.Column(db.String(200), nullable=True)
-    implementation_notes = db.Column(db.Text, nullable=True)
-    created_at = db.Column(db.DateTime, default=datetime.utcnow)
+class Snippet(Base):
+    __tablename__ = 'snippets'
 
-    def to_dict(self):
-        return {
-            'id': self.id,
-            'title': self.title,
-            'description': self.description,
-            'code': self.code,
-            'language': self.language,
-            'library': self.library,
-            'use_case': self.use_case,
-            'tags': self.tags.split(',') if self.tags else [],
-            'implementation_notes': self.implementation_notes,
-            'created_at': self.created_at.isoformat()
-        }
+    id = Column(Integer, primary_key=True, index=True)
+    title = Column(String(100), nullable=False)
+    description = Column(Text, nullable=True)
+    code = Column(Text, nullable=False)
+    language = Column(String(50), nullable=False)
+    library = Column(String(50), nullable=True)
+    use_case = Column(String(100), nullable=True)
+    tags = Column(String(200), nullable=True)
+    implementation_notes = Column(Text, nullable=True)
+    created_at = Column(DateTime(timezone=True), server_default=func.now())
 
-class CheatSheet(db.Model):
-    id = db.Column(db.Integer, primary_key=True)
-    title = db.Column(db.String(100), nullable=False)
-    description = db.Column(db.Text, nullable=True)
-    language = db.Column(db.String(50), nullable=False)
-    library = db.Column(db.String(50), nullable=True)
-    use_case = db.Column(db.String(100), nullable=True)
-    content = db.Column(db.Text, nullable=False)
-    snippet_ids = db.Column(db.String(200), nullable=True)
-    created_at = db.Column(db.DateTime, default=datetime.utcnow)
-
-    def to_dict(self):
-        return {
-            'id': self.id,
-            'title': self.title,
-            'description': self.description,
-            'language': self.language,
-            'library': self.library,
-            'use_case': self.use_case,
-            'content': self.content,
-            'snippet_ids': self.snippet_ids.split(',') if self.snippet_ids else [],
-            'created_at': self.created_at.isoformat()
-        } 
+class CheatSheet(Base):
+    __tablename__ = 'cheatsheets'
+    
+    id = Column(Integer, primary_key=True)
+    title = Column(String(100), nullable=False)
+    description = Column(Text, nullable=True)
+    language = Column(String(50), nullable=False)
+    library = Column(String(50), nullable=True)
+    use_case = Column(String(100), nullable=True)
+    content = Column(Text, nullable=False)
+    snippet_ids = Column(String(200), nullable=True)
+    created_at = Column(DateTime(timezone=True), server_default=func.now())

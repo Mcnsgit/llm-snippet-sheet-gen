@@ -1,53 +1,25 @@
-import os
-import sys
+from fastapi import FastAPI
+from .database import engine, Base
+from .routes import snippet, user, generate, search
 
-sys.path.insert(0, os.path.dirname(os.path.dirname(__file__)))
+# Add CORS middleware
+from fastapi.middleware.cors import CORSMiddleware
 
-from flask import Flask, send_from_directory
-from flask_cors import CORS
-from backend.create_db import db
-from backend.routes.user import user_bp
-from backend.routes.snippet import snippet_bp
-from backend.routes.generate import generate_bp
+Base.metadata.create_all(bind=engine)
 
-# Import all models to ensure they are registered with SQLAlchemy
-from backend.models import user, snippet, documentation
+app = FastAPI()
 
-app = Flask(__name__, static_folder=os.path.join(os.path.dirname(os.path.dirname(__file__)), 'vite-project', 'dist'))
-app.config['SECRET_KEY'] = 'asdf#FGSgvasgf$5$WGT'
+# Add CORS middleware
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],  # Allows all origins
+    allow_credentials=True,
+    allow_methods=["*"],  # Allows all methods
+    allow_headers=["*"],  # Allows all headers
+)
 
-# Enable CORS for all routes
-CORS(app, origins="*")
+app.include_router(snippet.router)
+app.include_router(user.router)
+app.include_router(generate.router)
+app.include_router(search.router)
 
-app.register_blueprint(user_bp, url_prefix='/api')
-app.register_blueprint(snippet_bp, url_prefix='/api')
-app.register_blueprint(generate_bp, url_prefix='/api')
-
-# uncomment if you need to use database
-database_dir = os.path.join(os.path.dirname(__file__), 'database')
-os.makedirs(database_dir, exist_ok=True)
-app.config['SQLALCHEMY_DATABASE_URI'] = f"sqlite:///{os.path.join(database_dir, 'app.db')}"
-app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
-db.init_app(app)
-with app.app_context():
-    db.create_all()
-
-@app.route('/', defaults={'path': ''})
-@app.route('/<path:path>')
-def serve(path):
-    static_folder_path = app.static_folder
-    if static_folder_path is None:
-            return "Static folder not configured", 404
-
-    if path != "" and os.path.exists(os.path.join(static_folder_path, path)):
-        return send_from_directory(static_folder_path, path)
-    else:
-        index_path = os.path.join(static_folder_path, 'index.html')
-        if os.path.exists(index_path):
-            return send_from_directory(static_folder_path, 'index.html')
-        else:
-            return "index.html not found", 404
-
-
-if __name__ == '__main__':
-    app.run(host='0.0.0.0', port=5002, debug=True)

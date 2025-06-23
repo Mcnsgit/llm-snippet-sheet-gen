@@ -1,0 +1,10 @@
+.split-pane-container {
+    display: flex;
+    flex-direction: row;
+    height: 100%;
+}
+
+.split-pane-panel {
+    flex: 1;
+    overflow-y: auto;
+}

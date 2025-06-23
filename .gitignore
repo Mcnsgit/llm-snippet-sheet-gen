@@ -13,3 +13,6 @@ node_modules/
 
 ./package-lock.json
 ./backend/database/app.db
+
+./docu
+docu/

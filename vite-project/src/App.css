@@ -1,38 +1,46 @@
 :root {
-  /* Dark theme (default) */
-  --background-color: #0D2D17;
-  --secondary-bg: #165366;
-  --card-bg: #259CA3;
-  --text-color: #f0f6fc;
-  --text-secondary: #8b949e;
-  --accent-blue: #58a6ff;
-  --accent-green: #56d364;
-  --success-green: #008000;
-  --accent-red: #ff0000;
-  --warning-orange: #ffa500;
-  color-scheme: dark;
+  --font-primary: 'Open Sans', sans-serif;
+  --font-code: 'JetBrains Mono', 'Fira Code', monospace;
+
+  --bg-color: #0d1117;
+  --secondary-bg-color: #161b22;
+  --card-bg-color: #21262d;
+  --border-color: #30363d;
+
+  --text-primary-color: #f0f6fc;
+  --text-secondary-color: #8b949e;
+  
+  --accent-color: #58a6ff;
+  --success-color: #3fb950;
+  --warning-color: #d29922;
+
+  --header-height: 60px;
 }
 
 :root.light {
-  /* Light theme overrides */
-  --background-color: #ffffff;
-  --secondary-bg: #e9f9ef;
-  --card-bg: #e4f6dc;
-  --text-color: #242f2b;
-  --text-secondary: #65766c;
-  --accent-blue: #0969da;
-  --accent-green: #008000;
-  color-scheme: light;
+  --bg-color: #ffffff;
+  --secondary-bg-color: #f6f8fa;
+  --card-bg-color: #ffffff;
+  --border-color: #d0d7de;
+
+  --text-primary-color: #24292f;
+  --text-secondary-color: #57606a;
+
+  --accent-color: #0969da;
+  --accent-color-hover: #64a1e7;
 }
 
 body {
-  background-color: var(--background-color);
-  color: var(--text-color);
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
-  font-size: 16px;
-  line-height: 1.5;
   margin: 0;
-  padding: 0;
+  font-family: var(--font-primary);
+  background-color: var(--bg-color);
+  color: var(--text-primary-color);
+}
+
+.app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
 }
 
 #root {
@@ -90,3 +98,22 @@ HTML export buttons #### 3. Preview/Details Panel (Right Side - 25% width) - **S
 }
 
 
+footer {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  background-color: var(--background-color);
+  color: var(--text-color);
+  padding: 1rem;
+  text-align: center;
+}
+
+.footer-container {
+  position: relative;
+  width: 100%;
+  height: 100px;
+  background-color: var(--background-color);
+  color: var(--text-color);
+  padding: 2rem;
+  text-align: center;
+}

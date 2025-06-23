@@ -1,0 +1,13 @@
+{
+    "exclude": [
+        "**/node_modules",
+        "**/__pycache__",
+        "downloaded_docs",
+        ".venv"
+    ],
+    "include": [
+        "backend"
+    ],
+    "pythonVersion": "3.12",
+    "pythonPlatform": "All"
+} 
