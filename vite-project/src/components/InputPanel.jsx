@@ -1,22 +1,36 @@
-import React, { useState , useEffect, useCallback} from 'react';
+import React, { useState, useCallback } from 'react';
 import { Lightbulb } from 'lucide-react';
 import './styles/InputPanel.css';
 import DropDownMenu from './dropDownMenu';
 import { langLib, LibFramework, useCase as useCaseOptions } from '../utils/data';
 
 const tagOptions = [
- { value: 'data-fetching', label: 'Data Fetching' },
+  { value: 'data-fetching', label: 'Data Fetching' },
   { value: 'ui-component', label: 'UI Component' },
   { value: 'authentication', label: 'Authentication' },
   { value: 'testing', label: 'Testing' },
   { value: 'state-management', label: 'State Management' },
   { value: 'database', label: 'Database' },
-  { value: 'api', label: 'API' },
-  { value: 'web-scraping', label: 'Web Scraping' },
-  { value: 'computer-vision', label: 'Computer Vision' },
-  { value: 'natural-language-processing', label: 'Natural Language Processing' },
-  { value: 'web-development', label: 'Web Development' },
-  { value: 'mobile-development', label: 'Mobile Development' },
+];
+
+const richUseCaseOptions = [
+  { 
+    value: 'rename', 
+    label: 'Rename', 
+    icon: `<svg class="lucide lucide-pencil" stroke-linejoin="round" stroke-linecap="round" stroke-width="2" stroke="currentColor" fill="none" viewBox="0 0 24 24" height="20" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"></path><path d="m15 5 4 4"></path></svg>`
+  },
+  { 
+    value: 'add-member', 
+    label: 'Add Member', 
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-user-round-plus"><path d="M2 21a8 8 0 0 1 13.292-6"></path><circle cx="10" cy="8" r="5"></circle><path d="M19 16v6"></path><path d="M22 19h-6"></path></svg>`
+  },
+  { type: 'separator' },
+  { 
+    value: 'delete', 
+    label: 'Delete', 
+    className: 'delete',
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-trash-2"><path d="M3 6h18"></path><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path><line x1="10" x2="10" y1="11" y2="17"></line><line x1="14" x2="14" y1="11" y2="17"></line></svg>`
+  },
 ];
 
 function InputPanel({ onSearch, onGenerate, loading }) {
@@ -66,36 +80,33 @@ function InputPanel({ onSearch, onGenerate, loading }) {
           <div className="input-group">
             <label htmlFor="language">Language</label>
             <DropDownMenu
-              label="Language"
-              options={langLib}
+              title={selectedLanguage?.label || "Select Language"}
+              items={langLib}
               onSelect={handleLanguageChange}
-              value={selectedLanguage}
             />
           </div>
           <div className="input-group">
             <label htmlFor="library">Library/Framework</label>
             <DropDownMenu
-              label="Library/Framework"
-              options={LibFramework}
+              title={selectedLibrary?.label || "Select Library"}
+              items={LibFramework}
               onSelect={handleLibraryChange}
-              value={selectedLibrary}
             />
           </div>
           <div className="input-group">
             <label htmlFor="useCase">Use Case</label>
             <DropDownMenu
-              label="Use Case"
-              options={useCaseOptions}
+              title={selectedUseCase?.label || "Select Use Case"}
+              items={richUseCaseOptions}
               onSelect={handleUseCaseChange}
-              value={selectedUseCase}
             />
           </div>
           <div className="input-group">
             <label htmlFor="tags">Tags</label>
             <DropDownMenu
-              label="Tags"
+              title="Select Tags"
               isMulti
-              options={tagOptions}
+              items={tagOptions}
               onSelect={handleTagsChange}
               value={selectedTags}
             />

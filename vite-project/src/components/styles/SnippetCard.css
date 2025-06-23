@@ -1,27 +1,30 @@
 .snippet-card {
-    background-color: #ffffff;
+    background-color: var(--card-bg-color);
+    border: 1px solid var(--border-color);
     border-radius: 8px;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
     padding: 1.5rem;
-    transition: transform 0.2s ease-in-out;
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
     display: flex;
     flex-direction: column;
 }
 
 .snippet-card:hover {
     transform: translateY(-5px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.12);
+    border-color: var(--accent-color);
 }
 
 .snippet-card h2 {
     font-size: 1.25rem;
     margin-bottom: 0.5rem;
-    color: #007acc;
+    color: var(--accent-color);
 }
 
 .snippet-card p {
     font-size: 0.9rem;
     margin-bottom: 1rem;
-    color: #555;
+    color: var(--text-secondary-color);
     flex-grow: 1; /* Allow description to take up space */
 }
 
@@ -33,6 +36,7 @@
 .code-block-container pre {
     margin: 0;
     border-radius: 4px;
+    font-size: 0.875rem;
     /* The syntax highlighter component applies its own styles,
        but we can override some specifics here if needed */
 }
@@ -41,14 +45,15 @@
     position: absolute;
     top: 8px;
     right: 8px;
-    background-color: #555;
+    background-color: rgba(255, 255, 255, 0.1);
     color: white;
-    border: none;
-    padding: 5px 10px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 0.25rem 0.5rem;
     border-radius: 4px;
     cursor: pointer;
-    opacity: 0;
-    transition: opacity 0.2s ease-in-out;
+    font-size: 0.75rem;
+    opacity: 0.6;
+    transition: opacity 0.2s, background-color 0.2s;
 }
 
 .code-block-container:hover .copy-button {
@@ -56,20 +61,27 @@
 }
 
 .copy-button:hover {
-    background-color: #777;
+    background-color: var(--accent-color);
+    color: #000; /* Use black for max contrast */
 }
 
-.snippet-card .tags {
-    margin-top: auto; /* Push tags to the bottom */
+.copy-button.copied {
+    background-color: var(--success-color);
+    color: #000; /* Use black for max contrast */
 }
 
-.snippet-card .tag {
-    display: inline-block;
-    background-color: #e0eafc;
-    color: #007acc;
-    padding: 0.25rem 0.75rem;
-    border-radius: 12px;
+.tags-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border-color);
+}
+
+.tag {
+    background-color: var(--secondary-bg-color);
+    color: var(--text-primary-color);
+    padding: 0.25rem 0.6rem;
+    border-radius: 1rem;
     font-size: 0.75rem;
-    margin-right: 0.5rem;
-    margin-bottom: 0.5rem;
 } 

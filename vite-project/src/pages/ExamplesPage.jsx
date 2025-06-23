@@ -1,36 +1,43 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import './styles/ExamplesPage.css';
 
 const examples = [
   {
-    title: 'Python Basics',
-    description: 'A cheat sheet covering fundamental Python syntax, data types, and control structures.',
-    image: 'https://via.placeholder.com/300x200.png?text=Python'
+    title: 'FastAPI',
+    description: 'A modern, high-performance web framework for building APIs with Python.',
+    query: 'FastAPI',
+    image: 'https://fastapi.tiangolo.com/img/logo-margin/logo-teal.png'
   },
   {
-    title: 'JavaScript Essentials',
-    description: 'A cheat sheet summarizing essential JavaScript concepts, including variables, functions, and DOM manipulation.',
-    image: 'https://via.placeholder.com/300x200.png?text=JavaScript'
+    title: 'React',
+    description: 'A JavaScript library for building user interfaces, one component at a time.',
+    query: 'React',
+    image: 'https://upload.wikimedia.org/wikipedia/commons/a/a7/React-icon.svg'
   },
   {
-    title: 'SQL Queries',
-    description: 'A cheat sheet with common SQL query examples for data retrieval, filtering, and joining.',
-    image: 'https://via.placeholder.com/300x200.png?text=SQL'
+    title: 'Python',
+    description: 'A versatile programming language for web development, data science, and more.',
+    query: 'Python',
+    image: 'https://upload.wikimedia.org/wikipedia/commons/c/c3/Python-logo-notext.svg'
   },
   {
-    title: 'React Components',
-    description: 'A cheat sheet showcasing common React component patterns and best practices.',
-    image: 'https://via.placeholder.com/300x200.png?text=React'
+    title: 'JavaScript',
+    description: 'The programming language of the Web, used for everything from frontend to backend.',
+    query: 'JavaScript',
+    image: 'https://upload.wikimedia.org/wikipedia/commons/6/6a/JavaScript-logo.png'
   },
   {
-    title: 'Node.js Server Setup',
-    description: 'A quick guide to setting up a basic Node.js server with Express.',
-    image: 'https://via.placeholder.com/300x200.png?text=Node.js'
+    title: 'Docker',
+    description: 'A platform for developing, shipping, and running applications in containers.',
+    query: 'Docker',
+    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/Docker_logo.png/640px-Docker_logo.png'
   },
-  {
-    title: 'Docker Commands',
-    description: 'A cheat sheet providing a quick reference for essential Docker commands.',
-    image: 'https://via.placeholder.com/300x200.png?text=Docker'
+    {
+    title: 'SQL',
+    description: 'A standard language for storing, manipulating and retrieving data in databases.',
+    query: 'SQL',
+    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/MySQL_textlogo.svg/640px-MySQL_textlogo.svg.png'
   }
 ];
 
@@ -38,38 +45,24 @@ const ExamplesPage = () => {
   return (
     <div className="examples-page">
       <div className="examples-header">
-        <h1>Examples</h1>
-        <p>Explore pre-generated cheat sheets for common use cases. See how different input parameters affect the output and get a quick start guide for new users.</p>
+        <h1>Code Snippet Examples</h1>
+        <p>Explore generated snippets for common libraries and frameworks. Click a card to view all snippets for that topic.</p>
       </div>
 
       <div className="examples-section">
-        <h2>Basic Examples</h2>
         <div className="examples-grid">
-          {examples.slice(0, 3).map((example, index) => (
-            <div key={index} className="example-card">
-              <img src={example.image} alt={example.title} className="example-image" />
-              <div className="example-card-content">
-                <h3>{example.title}</h3>
-                <p>{example.description}</p>
-                <button className="view-button">View</button>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      <div className="examples-section">
-        <h2>Advanced Examples</h2>
-        <div className="examples-grid">
-          {examples.slice(3).map((example, index) => (
-            <div key={index} className="example-card">
-              <img src={example.image} alt={example.title} className="example-image" />
-              <div className="example-card-content">
-                <h3>{example.title}</h3>
-                <p>{example.description}</p>
-                <button className="view-button">View</button>
-              </div>
-            </div>
+          {examples.map((example) => (
+            <Link to={`/snippets?library=${example.query}`} key={example.title} className="example-card-link">
+                <div className="example-card">
+                    <div className="example-image-container">
+                        <img src={example.image} alt={example.title} className="example-image" />
+                    </div>
+                    <div className="example-card-content">
+                        <h3>{example.title}</h3>
+                        <p>{example.description}</p>
+                    </div>
+                </div>
+            </Link>
           ))}
         </div>
       </div>

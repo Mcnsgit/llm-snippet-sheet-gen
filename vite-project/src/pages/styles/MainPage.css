@@ -1,15 +1,17 @@
-/* .main-page {
+.main-page-container { 
+    margin: 0 auto;
+    padding: 2rem;
     align-items: flex-start;
-    background-color: #ffffff;
     display: flex;
     flex-direction: column;
     position: relative;
     width: 1280px;
-} */
+} 
 
 .main-page .depth-frame {
+    margin: 0 auto;
     align-items: flex-start;
-    background-color: #f7f9fc;
+    background-color: var(--secondary-bg-color);
     display: flex;
     flex-direction: column;
     height: 894px;
@@ -19,6 +21,7 @@
 }
 
 .main-page .main {
+    margin: 0 auto;
     align-items: flex-start;
     display: flex;
     flex: 0 0 auto;

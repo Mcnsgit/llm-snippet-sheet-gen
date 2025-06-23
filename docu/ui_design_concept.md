@@ -220,3 +220,4 @@
 - Custom hooks for API calls and data fetching
 
   This design concept balances modern aesthetics with functional developer needs, ensuring the tool is both visually appealing and highly practical for generating code snippet cheat sheets.
+

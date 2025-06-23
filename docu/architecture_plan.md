@@ -2,9 +2,7 @@
 
 ## Frontend
 
-* **Technology:** React.js
-* **Scaffolding:** `manus-create-react-app`
-* **Reasoning:** React is a popular and powerful JavaScript library for building user interfaces. `manus-create-react-app` provides a quick and easy way to set up a new React project.
+* **Technology:** vite React.js
 
 ### Backend
 

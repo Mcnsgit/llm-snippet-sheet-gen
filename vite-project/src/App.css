@@ -2,32 +2,37 @@
   --font-primary: 'Open Sans', sans-serif;
   --font-code: 'JetBrains Mono', 'Fira Code', monospace;
 
-  --bg-color: #0d1117;
-  --secondary-bg-color: #161b22;
-  --card-bg-color: #21262d;
-  --border-color: #30363d;
+  /* New Cyber Utopia Dark Theme */
+  --bg-color: #0C0C1E;
+  --secondary-bg-color: #121224;
+  --card-bg-color: #1A1A3A;
+  --border-color: #3D3D5D;
 
-  --text-primary-color: #f0f6fc;
-  --text-secondary-color: #8b949e;
+  --text-primary-color: #F0F0F0;
+  --text-secondary-color: #A0A0A0;
   
-  --accent-color: #58a6ff;
-  --success-color: #3fb950;
-  --warning-color: #d29922;
+  --accent-color: #00F5D4;
+  --accent-color-hover: #9AE6E6;
+  --success-color: #70F800;
+  --warning-color: #FF8C00;
 
   --header-height: 60px;
 }
 
 :root.light {
-  --bg-color: #ffffff;
-  --secondary-bg-color: #f6f8fa;
-  --card-bg-color: #ffffff;
-  --border-color: #d0d7de;
+  /* New Solarized Sky Light Theme */
+  --bg-color: #EBF4F8;
+  --secondary-bg-color: #D6E6F2;
+  --card-bg-color: #FFFFFF;
+  --border-color: #BCCCDC;
 
-  --text-primary-color: #24292f;
-  --text-secondary-color: #57606a;
+  --text-primary-color: #1B2A38;
+  --text-secondary-color: #5C6A79;
 
-  --accent-color: #0969da;
-  --accent-color-hover: #64a1e7;
+  --accent-color: #007BFF;
+  --accent-color-hover: #0056b3;
+  --success-color: #28a745;
+  --warning-color: #fd7e14;
 }
 
 body {
@@ -41,13 +46,14 @@ body {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
+  width: 100%;
 }
 
 #root {
-  max-width: 100%;
   margin: 0 auto;
-  padding: 2rem;
   text-align: center;
+  width: 100%;
+  height: 100%;
 }
 
 /* hree main sections: #### 1. Input Panel (Left Side - 30% width) - **Search/Filter Section:** - Language dropdown/autocomplete - Library/Framework input field - Use case/feature input field - Tags input for additional filtering - **Quick Filters:** Popular languages as clickable chips - **Generate Button:** Prominent CTA button #### 2. Results Panel (Center - 45% width) - **Generated Cheat Sheet Display:** - Title and description - Organized sections with code snippets - Syntax highlighted code blocks - Copy-to-clipboard functionality - Implementation notes and explanations - **Export Options:** PDF,
